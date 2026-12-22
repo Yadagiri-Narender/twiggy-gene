@@ -20,6 +20,16 @@ Or with Docker:
 docker compose up --build
 ```
 
+## Deploy on Railway
+
+1. Create a Railway project from the GitHub repository `Yadagiri-Narender/twiggy-gene`, using the `main` branch. Railway detects and builds the root `Dockerfile`; it supplies the `PORT` environment variable automatically.
+2. Attach a volume to the service with mount path `/app/data_runtime`.
+3. Set `TWIGGY_DB_PATH=/app/data_runtime/twiggy.db` in the service variables.
+4. Set the health check path to `/api/health`, then generate a public domain.
+5. Keep the service to one replica because the app uses SQLite.
+
+Railway's free service can sleep while idle. The attached volume preserves the database across restarts, but the background order simulator only advances orders while the service is running.
+
 > **Optional LLM mode:** By default, Genie runs in zero-key `deterministic-mcp` mode (calling the exact same MCP tool handlers with full multi-turn edits, clarifying questions, and guardrails). Set `GEMINI_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, or `OPENROUTER_API_KEY` (and optional `LLM_PROVIDER` / `LLM_MODEL`) in `.env` to enable live LLM tool calling over the same MCP tool schemas.
 
 ---
