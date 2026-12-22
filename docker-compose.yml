@@ -1,0 +1,14 @@
+services:
+  twiggy-genie:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - TWIGGY_DB_PATH=/app/data_runtime/twiggy.db
+    volumes:
+      - twiggy_data:/app/data_runtime
+volumes:
+  twiggy_data:
